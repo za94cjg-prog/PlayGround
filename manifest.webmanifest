@@ -1,0 +1,16 @@
+{
+  "id": "/",
+  "name": "HASEEB AI 4K",
+  "short_name": "Haseeb AI",
+  "description": "A futuristic AI gaming and everyday assistant.",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "portrait-primary",
+  "background_color": "#090b13",
+  "theme_color": "#090b13",
+  "categories": ["games", "productivity", "utilities"],
+  "icons": [
+    { "src": "/icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any maskable" }
+  ]
+}
