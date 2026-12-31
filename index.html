@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
+<title>Vice Heights</title>
+<style>
+*{box-sizing:border-box}html,body{width:100%;height:100%;margin:0;overflow:hidden;background:#10151c;font-family:Impact,"Arial Black",sans-serif;touch-action:none}canvas{display:block;width:100%;height:100%}
+#hud{position:absolute;left:20px;top:16px;color:#fff;text-shadow:2px 3px 0 #111,0 0 8px #000;font-size:18px;pointer-events:none}.money{color:#78df78}.stars{color:#ffd45c;letter-spacing:3px}
+#mission{position:absolute;right:20px;top:16px;width:min(330px,42vw);padding:12px 14px;border:2px solid #fff6;background:#111a;color:#fff;text-shadow:1px 2px #000;font-family:Arial,sans-serif;font-size:14px}.mission-title{color:#ffc84a;font-weight:bold;text-transform:uppercase}
+#minimap{position:absolute;right:20px;bottom:20px;width:170px;height:170px;border:3px solid #f2f0dd;border-radius:50%;overflow:hidden;background:#263a31;box-shadow:0 4px 18px #0009}#minimap canvas{width:100%;height:100%}
+#start,#gameover{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;text-align:center;background:linear-gradient(135deg,#111b,#050b)cc;color:#fff;z-index:5}.panel{max-width:760px;padding:38px;border:1px solid #fff4;background:#10151bdf;box-shadow:0 20px 60px #000}h1{font-size:clamp(58px,12vw,112px);line-height:.75;margin:0 0 28px;color:#f7d77a;letter-spacing:-4px;text-shadow:5px 7px 0 #b64a45}h1 span{display:block;color:#dce9e5;font-size:.35em;letter-spacing:8px;margin-top:18px}.subtitle{font-family:Arial,sans-serif;font-weight:bold;color:#cdd6dc;margin-bottom:25px}.btn{border:0;background:#e4b94f;color:#17191b;font:900 20px Arial;padding:14px 28px;cursor:pointer;box-shadow:5px 5px 0 #7c3c32}#gameover{display:none}.hidden{display:none!important}
+#help{position:absolute;left:50%;bottom:18px;transform:translateX(-50%);color:#fff;font:13px Arial;background:#111a;padding:8px 12px;border-radius:8px;pointer-events:none}
+#touch{position:absolute;inset:0;z-index:3;display:none;pointer-events:none}.stick{position:absolute;left:24px;bottom:28px;width:120px;height:120px;border:2px solid #fff6;border-radius:50%;background:#1115}.stick b{position:absolute;width:48px;height:48px;border-radius:50%;background:#fff7;left:36px;top:36px}.actions{position:absolute;right:24px;bottom:32px;display:flex;gap:10px}.act{pointer-events:auto;width:62px;height:62px;border-radius:50%;border:2px solid #fff8;background:#1117;color:#fff;font:900 14px Arial}
+@media(pointer:coarse){#touch{display:block}.stick,.act{pointer-events:auto}#help{display:none}}
+</style></head>
+<body>
+<canvas id="game"></canvas>
+<div id="hud"><div class="money">$<span id="cash">250</span></div><div class="stars" id="stars">★★★★★</div><div id="health">HEALTH 100</div></div>
+<div id="mission"><div class="mission-title" id="mtitle">New Job</div><div id="mtxt">Go to the gold marker</div></div>
+<div id="minimap"><canvas id="mini"></canvas></div>
+<div id="help">WASD / ARROWS — MOVE &nbsp;·&nbsp; E — ENTER / EXIT &nbsp;·&nbsp; CLICK — SHOOT</div>
+<div id="start"><div class="panel"><h1>VICE<span>HEIGHTS</span></h1><div class="subtitle">A sun-soaked city. A crooked deal. One long night.</div><button class="btn" id="play">START THE NIGHT</button></div></div>
+<div id="gameover"><div class="panel"><h1 style="font-size:70px">WASTED</h1><div class="subtitle">The city got the better of you.</div><button class="btn" id="again">TRY AGAIN</button></div></div>
+<div id="touch"><div class="stick" id="stick"><b id="knob"></b></div><div class="actions"><button class="act" id="enter">ENTER</button><button class="act" id="shoot">FIRE</button></div></div>
+<script src="game.js"></script>
+</body></html>
