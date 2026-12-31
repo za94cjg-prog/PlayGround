@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover" />
+  <meta name="theme-color" content="#101813" />
+  <title>Battle Fire 4K — Last Light</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <main id="game-shell">
+    <canvas id="game-canvas" aria-label="Battle Fire 4K 3D arena"></canvas>
+    <section id="title-screen" class="screen">
+      <div class="title-top"><span class="brand-mark">BF<span>4K</span></span><span class="season">FIELD TEST · SEASON 01</span></div>
+      <div class="title-copy"><p class="eyebrow">LAST LIGHT — SOLO SURVIVAL</p><h1>BATTLE<br><em>FIRE</em> <small>4K</small></h1><p class="subtitle">Drop in. Gear up. Be the last light standing.</p>
+        <div class="feature-row"><span>◈ &nbsp;ORIGINAL ISLAND</span><span>◉ &nbsp;AI COMBATANTS</span><span>⌖ &nbsp;SHRINKING ZONE</span></div>
+        <button id="deploy-button" class="primary-button">DEPLOY TO ISLAND <b>→</b></button><div class="hint">WASD MOVE <i>·</i> MOUSE AIM <i>·</i> CLICK FIRE <i>·</i> SHIFT SPRINT</div>
+      </div>
+      <div class="title-foot"><span>INFINIX HOT 30 READY</span><span>OFFLINE FIELD TEST BUILD</span></div>
+      <div class="settings-card"><label for="quality-select">GRAPHICS</label><select id="quality-select"><option value="auto">AUTO</option><option value="low">LOW</option><option value="medium">MEDIUM</option><option value="high">HIGH</option><option value="ultra">ULTRA HD</option><option value="4k">4K MODE</option></select></div>
+    </section>
+    <div id="hud" class="hidden">
+      <div class="hud-top"><div class="match-pill"><span class="live-dot"></span> FIELD TEST <b id="alive-count">13</b><small>ALIVE</small></div><div class="zone-card"><span>SAFE ZONE</span><b id="zone-timer">01:20</b></div><div class="mini-map-wrap"><canvas id="mini-map" width="140" height="140"></canvas><span class="map-label">LAST LIGHT ISLAND</span></div></div>
+      <div id="kill-feed" class="kill-feed"></div>
+      <div class="crosshair"><i></i><i></i><i></i><i></i><b></b></div>
+      <div class="hud-bottom"><div class="player-card"><div class="avatar">BF</div><div class="player-meta"><b>FIELD RUNNER</b><span>RANGER · LV.01</span></div><div class="health-track"><i id="health-fill"></i></div><span class="health-number" id="health-number">100</span></div><div class="weapon-card"><div class="weapon-name"><span id="weapon-label">RANGER-9</span><small>ASSAULT RIFLE</small></div><div class="ammo"><b id="ammo-count">30</b><span>/ <i id="reserve-count">120</i></span></div><div class="weapon-line"></div></div><div class="action-hints"><span><kbd>R</kbd> RELOAD</span><span><kbd>F</kbd> MEDKIT <b id="med-count">1</b></span></div></div>
+      <div id="toast" class="toast"></div>
+      <div class="interaction">E &nbsp; PICK UP</div>
+      <div id="mobile-controls" class="mobile-controls"><div class="move-pad"><div class="stick-ring"><div id="move-stick" class="stick"></div></div></div><div class="mobile-actions"><button id="reload-touch">↻</button><button id="fire-touch" class="fire-touch">FIRE</button><button id="jump-touch">↑</button></div><div id="look-pad"></div></div>
+      <div id="end-screen" class="screen end-screen hidden"><p class="eyebrow">MATCH COMPLETE</p><h2 id="end-title">FIELD SURVIVOR</h2><p id="end-copy">You made it through the island.</p><div class="end-stats"><span><b id="end-kills">0</b> ELIMINATIONS</span><span><b id="end-placement">#1</b> PLACEMENT</span></div><button id="again-button" class="primary-button">DROP AGAIN <b>↻</b></button></div>
+    </div>
+    <div id="loading-note">Preparing island…</div>
+  </main>
+  <script type="module" src="game.js"></script>
+</body>
+</html>
